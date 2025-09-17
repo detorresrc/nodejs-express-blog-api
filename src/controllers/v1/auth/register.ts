@@ -42,7 +42,8 @@ const register = async (req: Request, res: Response): Promise<void> => {
 
     await Token.create({
       token: refreshToken,
-      userId: newUser._id
+      userId: newUser._id,
+      type: 'refresh'
     });
 
     res.cookie('accessToken', accessToken, { httpOnly: true, secure: config.NODE_ENV === 'production', sameSite: 'strict' });
@@ -64,7 +65,7 @@ const register = async (req: Request, res: Response): Promise<void> => {
       error: error
     });
 
-    logger.error('Error during user registeration', error);
+    logger.error('Error during user registration', error);
   }
 }
 
