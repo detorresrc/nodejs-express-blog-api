@@ -12,13 +12,15 @@ import { Router } from 'express';
  * Controllers
  */
 import register from '@/controllers/v1/auth/register';
+import login from '@/controllers/v1/auth/login';
+import refreshToken from "@/controllers/v1/auth/refresh-token";
 
 /***
  * Middlewares
  */
 import validationError from '@/middleware/validationError';
-import { loginValidatorMiddleware, registerValidatorMiddleware } from '@/middleware/validator';
-import login from '@/controllers/v1/auth/login';
+import { loginValidatorMiddleware, refreshTokenValidatorMiddleware, registerValidatorMiddleware } from '@/middleware/validator';
+
 
 const router = Router();
 
@@ -33,6 +35,13 @@ router.post(
   ...loginValidatorMiddleware,
   validationError,
   login
+);
+
+router.post(
+  "/refresh-token",
+  ...refreshTokenValidatorMiddleware,
+  validationError,
+  refreshToken
 );
 
 export default router;

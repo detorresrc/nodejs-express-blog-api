@@ -46,7 +46,7 @@ const register = async (req: Request, res: Response): Promise<void> => {
       type: 'refresh'
     });
 
-    res.cookie('accessToken', accessToken, { httpOnly: true, secure: config.NODE_ENV === 'production', sameSite: 'strict' });
+    res.cookie('refreshToken', refreshToken, { httpOnly: true, secure: config.NODE_ENV === 'production', sameSite: 'strict' });
 
     res.status(201).json({
       user: {

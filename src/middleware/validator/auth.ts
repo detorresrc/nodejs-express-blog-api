@@ -6,7 +6,7 @@
 /**
  * Node modules
 */
-import { body } from "express-validator";
+import { body, cookie } from "express-validator";
 
 /***
  * Models
@@ -49,3 +49,11 @@ export const loginValidatorMiddleware = [
     .notEmpty()
     .withMessage('Password is required')
 ];
+
+export const refreshTokenValidatorMiddleware = [
+  cookie('refreshToken')
+    .notEmpty()
+    .withMessage('Refresh token is required')
+    .isJWT()
+    .withMessage('Invalid refresh token')
+]

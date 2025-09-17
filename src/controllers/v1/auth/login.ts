@@ -47,16 +47,16 @@ const login = async (req: Request, res: Response): Promise<void> => {
       .select('+password')
       .exec();
     if (!user) {
-      res.status(403).json({
-        code: 'AccessDenied',
+      res.status(401).json({
+        code: 'AuthenticationError',
         message: 'Username or password is invalid'
       });
       return;
     }
 
     if (!(await bcrypt.compare(password, user.password))) {
-      res.status(403).json({
-        code: 'AccessDenied',
+      res.status(401).json({
+        code: 'AuthenticationError',
         message: 'Username or password is invalid'
       });
       return;
@@ -71,7 +71,7 @@ const login = async (req: Request, res: Response): Promise<void> => {
       type: 'refresh'
     });
 
-    res.cookie('accessToken', accessToken, { httpOnly: true, secure: config.NODE_ENV === 'production', sameSite: 'strict' });
+    res.cookie('refreshToken', refreshToken, { httpOnly: true, secure: config.NODE_ENV === 'production', sameSite: 'strict' });
 
     res.status(200).json({
       user: {
