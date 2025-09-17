@@ -1,0 +1,51 @@
+/**
+ * @copyright 2025 detorresrc
+ * @license Apache-2.0
+*/
+
+/**
+ * Node modules
+*/
+import winston from "winston";
+
+/**
+ * Custom modules
+*/
+import config from "@/config";
+
+
+const { combine, timestamp, json, errors, align, printf, colorize } = winston.format;
+
+// Define the transports array to hold different logging transports
+const transports: winston.transport[] = [];
+
+if (config.NODE_ENV !== 'production') {
+  transports.push(
+    new winston.transports.Console({
+      format: combine(
+        colorize({
+          all: true,
+        }),
+        timestamp({
+          format: 'YYYY-MM-DD hh:mm:ss A'
+        }),
+        align(),
+        printf(({ timestamp, level, message, ...meta }) => {
+          const metaStr = Object.keys(meta).length ? `\n${JSON.stringify(meta)}` : '';
+
+          return `${timestamp} [${level}]: ${message}${metaStr}`;
+        })
+      )
+    })
+  );
+}
+
+const logger = winston.createLogger({
+  level: config.LOG_LEVEL || 'INFO',
+  format: combine(timestamp(), errors({ align: true }), json()),
+  transports,
+  silent: config.NODE_ENV === 'test',
+
+});
+
+export { logger };
